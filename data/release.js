@@ -1,38 +1,55 @@
 /* ------------------------------------------------------------------
    fremwork.me — release spotlight
 
-   This drives the launch band under the hero. One object, so the
-   announcement can be swapped without touching markup or CSS.
+   Drives the band under the hero. One object per announcement.
 
-   status : "launched" | "soon"
-   links.store : null when the app is not on a store yet — the band
-                 then shows a quieter button instead of a dead one.
+   status : "launched" | "building" | "soon"
+            "building" is the honest state for FinAnchor: the v1.0
+            feature set is implemented and locally tested, but device,
+            provider and store evidence is still open, so nothing is
+            announced as shipped.
 
-   NOTE: the pitch/points below are a first draft written from the
-   app's stated purpose. Replace them with the real feature list from
-   the Financhor repo, and set links.store when it is listed.
+   gates  : done | pending | blocked — what is actually ready.
+   screenshots : drop  assets/img/financhor-home.jpg  etc. in and the
+            strip appears. Empty until the PNGs are available.
 ------------------------------------------------------------------- */
 window.RELEASE = {
   active: true,
-  name: "Financhor",
-  version: "1.0.0",
-  status: "launched",
-  date: "2026-12-09",
-  platform: "iOS & Android",
-  stack: "React Native",
-  accent: "#2fd6a4",
+
+  name: "FinAnchor",
+  version: "1.0",
+  status: "building",
+  stage: "In development",
+  updated: "2026-12-09",
+
+  platform: "Android-first · Expo",
+  stack: "React Native · Expo Router · SQLite · Supabase",
+  accent: "#2fd6a4", // placeholder brand tint until the icon's colours are confirmed
 
   pitch:
-    "A React Native app for personal finances: what comes in, what goes out, and what is actually left at the end of the month.",
+    "Your money, anchored. An offline-first finance app for Kenya: M-Pesa and bank SMS become a reviewed ledger, and a month's income becomes a zero-based budget a household can actually keep.",
 
   points: [
-    "Log income and spending in a couple of taps",
-    "Watch the month's balance and category split as they change",
-    "Plan next month while this one is still running"
+    "Record an expense in under ten seconds, with no connection at all",
+    "M-Pesa and bank SMS parsed on device, and reviewed before anything reaches the ledger",
+    "Every shilling of the month allocated to envelopes, with rollover and soft-limit warnings",
+    "Household contributions, Google Drive backup, app lock and app-wide amount masking"
   ],
 
+  gates: [
+    { label: "Offline ledger & budget", state: "done" },
+    { label: "SMS capture (Android)", state: "pending" },
+    { label: "Cloud backup & auth", state: "pending" },
+    { label: "Store release", state: "blocked" }
+  ],
+
+  note:
+    "Feature-complete against v1.0 and covered by a local test gate. Device, provider and store evidence is still open, so there is no public release and no store listing yet.",
+
+  screenshots: [],
+
   links: {
-    store: null, // e.g. https://apps.apple.com/... once listed
-    repo: null // e.g. https://github.com/em-bwire/financhor
+    store: null,
+    repo: "https://github.com/em-bwire/financhor"
   }
 };

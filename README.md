@@ -57,22 +57,36 @@ featured rail, plus the "New … is out" chip in the hero. Edit that one object:
 ```js
 window.RELEASE = {
   active: true,                 // false hides the band and the chip entirely
-  name: "Financhor",
-  version: "1.0.0",
-  status: "launched",           // "launched" | "soon"
-  date: "2026-12-09",
-  platform: "iOS & Android",
-  stack: "React Native",
-  accent: "#2fd6a4",            // tints the band, the phone mock and the check marks
+  name: "FinAnchor",
+  version: "1.0",
+  status: "building",           // "launched" | "building" | "soon"
+  stage: "In development",      // shown in the badge for "building"
+  updated: "2026-12-09",
+  platform: "Android-first · Expo",
+  stack: "React Native · Expo Router · SQLite · Supabase",
+  accent: "#2fd6a4",            // placeholder brand tint
   pitch: "One sentence about what the app is for.",
-  points: ["Three lines of what is in this release."],
-  links: { store: null, repo: null }   // store null → no dead "Get the app" button
+  points: ["What the build actually does, one line each."],
+  gates: [                      // done | pending | blocked
+    { label: "Offline ledger & budget", state: "done" },
+    { label: "Store release", state: "blocked" }
+  ],
+  note: "One honest line about what is not proven yet.",
+  screenshots: [],              // e.g. ["assets/img/financhor-home.jpg"]
+  links: { store: null, repo: "https://github.com/em-bwire/financhor" }
 };
 ```
 
 The phone beside the copy is drawn in CSS with shapes only — no invented
-figures and no screenshot required. When `links.store` is set, the primary
-button switches from "Browse the shelf" to "Get the app".
+figures and no screenshot required. The primary button always points at
+something real: `store` if the app is listed, else `repo`, else the shelf.
+
+`status: "building"` is the honest state for work that is implemented but not
+released — it shows the `stage` in the badge, the `gates` strip and the `note`
+instead of a launch claim. Set `status: "launched"` only when it is actually out.
+
+Add screenshots to `screenshots` and a horizontal strip appears beneath the
+band (168px phone cards).
 
 ## Screenshots
 

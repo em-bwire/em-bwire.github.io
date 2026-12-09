@@ -525,7 +525,21 @@
     const sec = $("#release");
     if (!R || !R.active || !sec || !$("#releaseBand")) return;
 
-    const shortVer = String(R.version || "").replace(/\.0$/, "");
+    const shortVer = String(R.version || "").replace(/^(\d+\.\d+)\.\d+$/, "$1");
+    const store = R.links && R.links.store;
+    const repo = R.links && R.links.repo;
+
+    // The main action has to be a real destination, never a promise.
+    const primary = store
+      ? { href: store, label: "Get the app" }
+      : repo
+      ? { href: repo, label: "Read the source" }
+      : { href: "#catalog", label: "Browse the shelf" };
+
+    const badge =
+      R.status === "launched" ? "New release" : R.status === "soon" ? "Coming soon" : R.stage || "In development";
+
+    const shots = (R.screenshots || []).filter(Boolean);
 
     sec.hidden = false;
     sec.style.setProperty("--a", R.accent || "#2fd6a4");
@@ -534,25 +548,36 @@
         <div class="rel-copy">
           <p class="rel-badge">
             <span class="dot" aria-hidden="true"></span>
-            ${R.status === "launched" ? "New release" : "Coming soon"}
+            ${esc(badge)}
             <span class="rel-sep" aria-hidden="true">·</span>
-            <time datetime="${esc(R.date)}">${esc(relDate(R.date))}</time>
+            <time datetime="${esc(R.updated)}">${esc(R.status === "launched" ? "Released " : "Updated ")}${esc(relDate(R.updated))}</time>
           </p>
-          <h2 id="rel-h">${esc(R.name)}<span class="rel-ver">v${esc(R.version)}</span></h2>
+          <h2 id="rel-h">${esc(R.name)} <span class="rel-ver">v${esc(R.version)}</span></h2>
           <p class="rel-pitch">${esc(R.pitch)}</p>
           <ul class="rel-points">
             ${(R.points || []).map((t) => `<li>${esc(t)}</li>`).join("")}
           </ul>
+          ${
+            R.gates && R.gates.length
+              ? `<ul class="rel-gates" aria-label="Release readiness">
+                   ${R.gates
+                     .map(
+                       (g) =>
+                         `<li data-state="${esc(g.state)}"><span aria-hidden="true"></span>${esc(g.label)}</li>`
+                     )
+                     .join("")}
+                 </ul>`
+              : ""
+          }
+          ${R.note ? `<p class="rel-note">${esc(R.note)}</p>` : ""}
           <div class="rel-foot">
             <div class="rel-cta">
+              <a class="btn primary" href="${esc(primary.href)}"${
+                primary.href.startsWith("#") ? "" : ' target="_blank" rel="noopener"'
+              }>${esc(primary.label)}${arrow}</a>
               ${
-                R.links && R.links.store
-                  ? `<a class="btn primary" href="${esc(R.links.store)}" target="_blank" rel="noopener">Get the app${arrow}</a>`
-                  : `<a class="btn primary" href="#catalog">Browse the shelf</a>`
-              }
-              ${
-                R.links && R.links.repo
-                  ? `<a class="btn" href="${esc(R.links.repo)}" target="_blank" rel="noopener">Source${arrow}</a>`
+                store && repo
+                  ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">Source${arrow}</a>`
                   : ""
               }
             </div>
@@ -566,17 +591,24 @@
           <span class="aura" aria-hidden="true"></span>
           ${phoneMock()}
         </div>
-      </div>`;
+      </div>
+      ${
+        shots.length
+          ? `<div class="rel-shots" aria-label="${esc(R.name)} screens">
+               ${shots.map((src) => `<figure class="rel-shot"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></figure>`).join("")}
+             </div>`
+          : ""
+      }`;
 
     const wn = $("#whatsnew");
     if (wn) {
       wn.hidden = false;
       const t = wn.querySelector(".wn-text");
+      const verb = R.status === "launched" ? "is out" : R.status === "soon" ? "is coming" : "is in development";
       if (t)
         t.innerHTML =
-          `<b>${esc(R.name)} ${esc(shortVer)}</b> ` +
-          (R.status === "launched" ? "is out" : "is coming") +
-          ` — built with ${esc(R.stack)}`;
+          `<b>${esc(R.name)} ${esc(shortVer)}</b> ${verb}` +
+          (R.status === "launched" ? ` — built with ${esc(R.stack.split(" · ")[0])}` : "");
     }
     wireShots(sec);
   }
