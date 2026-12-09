@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fremwork — apps by Emmanuel Bwire</title>
+<meta name="description" content="Ten finished apps by Emmanuel Bwire: web apps, full-stack products and UI challenges. Open a live demo, or read the case study behind it.">
+<meta name="theme-color" content="#08090d">
+<meta property="og:title" content="fremwork — apps by Emmanuel Bwire">
+<meta property="og:description" content="Ten finished apps. Open a live demo, or read the case study behind it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fremwork.me/">
+<link rel="canonical" href="https://fremwork.me/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2308090d'/><path d='M12 23V9h10M12 16h8' stroke='%2358e0a8' stroke-width='2.6' stroke-linecap='round' fill='none'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#catalog">Skip to apps</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="fremwork — home">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brandtext">fremwork<span class="dot">.me</span></span>
+    </a>
+
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="Search apps, stacks…" aria-label="Search apps" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#catalog">Apps</a>
+      <a href="#about">About</a>
+      <a class="ghost" href="https://github.com/em-bwire" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ───────────── hero ───────────── -->
+  <section class="hero wrap">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span id="appcount">10 apps</span> · shipped, not shelved</p>
+    <h1>Built, finished,<br><span class="grad">open for a look.</span></h1>
+    <p class="lede">
+      The working shelf of <strong>Emmanuel Bwire</strong>. Nothing half-built,
+      nothing to install — every app here runs in the browser or ships with its
+      source. Open the demo, or read what it took to finish it.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#catalog">Browse the shelf</a>
+      <a class="btn" href="https://github.com/em-bwire" target="_blank" rel="noopener">
+        All repositories
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ───────────── featured ───────────── -->
+  <section class="wrap featured" aria-labelledby="feat-h">
+    <div class="section-head reveal">
+      <h2 id="feat-h">Featured</h2>
+      <span class="hint">Three I would show first</span>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+  </section>
+
+  <!-- ───────────── catalogue ───────────── -->
+  <section class="wrap catalog" id="catalog" aria-labelledby="cat-h">
+    <div class="section-head reveal">
+      <h2 id="cat-h">The shelf</h2>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter by category"></div>
+    </div>
+    <p class="resultcount" id="resultcount"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that. Try a stack like <button class="linky" data-try="laravel">Laravel</button> or <button class="linky" data-try="react">React</button>.</p>
+  </section>
+
+  <!-- ───────────── about ───────────── -->
+  <section class="wrap about" id="about" aria-labelledby="about-h">
+    <div class="about-card reveal">
+      <div>
+        <h2 id="about-h">How this shelf works</h2>
+        <p>
+          I am a full-stack developer working mostly in <strong>PHP / Laravel</strong>,
+          <strong>React</strong> and <strong>Django</strong>. This page is the store
+          front for work I consider finished.
+        </p>
+        <p class="muted">
+          The rule is simple: if it is here, it is done. Each entry says whether
+          there is a live demo or the source only, and each carries one honest
+          line about what building it taught me. Experiments and coursework stay
+          on GitHub until they are worth someone's afternoon.
+        </p>
+      </div>
+      <dl class="facts">
+        <div><dt>On the shelf</dt><dd><span id="factcount">10</span> finished apps</dd></div>
+        <div><dt>Built with</dt><dd>HTML, CSS, vanilla JS</dd></div>
+        <div><dt>Hosted on</dt><dd>GitHub Pages</dd></div>
+        <div><dt>Adding an app</dt><dd>one object in <code>data/apps.js</code></dd></div>
+        <div><dt>Contact</dt><dd><a href="https://github.com/em-bwire" target="_blank" rel="noopener">github.com/em-bwire</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> Emmanuel Bwire</span>
+    <span class="muted">fremwork.me — built by hand, one file at a time.</span>
+  </div>
+</footer>
+
+<!-- ───────────── case-study sheet ───────────── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-scrim" data-close></div>
+  <article class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-close" data-close aria-label="Close case study">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="sheetBody"></div>
+  </article>
+</div>
+
+<script src="data/apps.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
