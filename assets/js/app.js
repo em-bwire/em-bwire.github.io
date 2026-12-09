@@ -488,6 +488,12 @@
 
   window.addEventListener("hashchange", route);
 
+  // If IntersectionObserver is unavailable or never fires (embedded frames,
+  // print, old browsers) the page must still be readable.
+  setTimeout(() => {
+    document.querySelectorAll(".reveal:not(.in)").forEach((n) => n.classList.add("in"));
+  }, 1400);
+
   /* =========================================================
      7. Boot
      ========================================================= */

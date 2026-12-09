@@ -403,6 +403,9 @@ section { scroll-margin-top: 92px; }
 /* ---------------- case-study sheet ---------------- */
 
 .sheet { position: fixed; inset: 0; z-index: 60; display: grid; place-items: end; }
+/* an author `display` rule outranks the UA [hidden] rule — put it back */
+.sheet[hidden] { display: none; }
+[hidden] { display: none !important; }
 .sheet-scrim { position: absolute; inset: 0; background: rgba(4, 5, 8, .7); backdrop-filter: blur(7px); animation: fade .3s var(--ease); }
 @keyframes fade { from { opacity: 0; } }
 
