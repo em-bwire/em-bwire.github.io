@@ -59,8 +59,9 @@ window.RELEASE = {
   active: true,                 // false hides the band and the chip entirely
   name: "FinAnchor",
   version: "1.0",
-  status: "building",           // "launched" | "building" | "soon"
-  stage: "In development",      // shown in the badge for "building"
+  channel: "beta",              // optional suffix on the version pill
+  status: "beta",               // "launched" | "beta" | "building" | "soon"
+  badge: "Beta preview",        // overrides the default badge text
   updated: "2026-12-09",
   platform: "Android-first · Expo",
   stack: "React Native · Expo Router · SQLite · Supabase",
@@ -81,9 +82,17 @@ The phone beside the copy is drawn in CSS with shapes only — no invented
 figures and no screenshot required. The primary button always points at
 something real: `store` if the app is listed, else `repo`, else the shelf.
 
-`status: "building"` is the honest state for work that is implemented but not
-released — it shows the `stage` in the badge, the `gates` strip and the `note`
-instead of a launch claim. Set `status: "launched"` only when it is actually out.
+`status` decides what the band is allowed to claim:
+
+| value | badge | hero chip | meaning |
+|---|---|---|---|
+| `launched` | New release | "is out" | actually shipped and reachable |
+| `beta` | Beta preview | "preview is open" | usable, but pre-release and not on a store |
+| `building` | In development | "is in development" | implemented, nothing to use yet |
+| `soon` | Coming soon | "is coming" | announced ahead of the build |
+
+The `gates` strip and the `note` stay visible in every state except `soon` — they
+are what keeps a beta announcement from reading as a release.
 
 Add screenshots to `screenshots` and a horizontal strip appears beneath the
 band (168px phone cards).

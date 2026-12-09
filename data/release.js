@@ -3,11 +3,11 @@
 
    Drives the band under the hero. One object per announcement.
 
-   status : "launched" | "building" | "soon"
-            "building" is the honest state for FinAnchor: the v1.0
-            feature set is implemented and locally tested, but device,
-            provider and store evidence is still open, so nothing is
-            announced as shipped.
+   status : "launched" | "beta" | "building" | "soon"
+            "beta" announces a preview build: the v1.0 feature set is
+            implemented and locally tested, but device, provider and
+            store evidence is still open, so it is explicitly not a
+            shipped release and there is no store listing.
 
    gates  : done | pending | blocked — what is actually ready.
    screenshots : drop  assets/img/financhor-home.jpg  etc. in and the
@@ -18,8 +18,9 @@ window.RELEASE = {
 
   name: "FinAnchor",
   version: "1.0",
-  status: "building",
-  stage: "In development",
+  channel: "beta",
+  status: "beta",
+  badge: "Beta preview",
   updated: "2026-12-09",
 
   platform: "Android-first · Expo",
@@ -44,7 +45,7 @@ window.RELEASE = {
   ],
 
   note:
-    "Feature-complete against v1.0 and covered by a local test gate. Device, provider and store evidence is still open, so there is no public release and no store listing yet.",
+    "The beta build is feature-complete against v1.0 and covered by a local test gate. Device, provider and store evidence is still open, so this is a preview of the beta — not a released app, and not on a store.",
 
   screenshots: [],
 

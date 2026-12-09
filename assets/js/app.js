@@ -526,6 +526,7 @@
     if (!R || !R.active || !sec || !$("#releaseBand")) return;
 
     const shortVer = String(R.version || "").replace(/^(\d+\.\d+)\.\d+$/, "$1");
+    const channel = R.channel ? " " + R.channel : "";
     const store = R.links && R.links.store;
     const repo = R.links && R.links.repo;
 
@@ -537,7 +538,16 @@
       : { href: "#catalog", label: "Browse the shelf" };
 
     const badge =
-      R.status === "launched" ? "New release" : R.status === "soon" ? "Coming soon" : R.stage || "In development";
+      R.badge ||
+      (R.status === "launched"
+        ? "New release"
+        : R.status === "soon"
+        ? "Coming soon"
+        : R.status === "beta"
+        ? "Beta preview"
+        : R.stage || "In development");
+
+    const datePrefix = R.status === "launched" ? "Released " : R.status === "beta" ? "" : "Updated ";
 
     const shots = (R.screenshots || []).filter(Boolean);
 
@@ -546,13 +556,13 @@
     sec.querySelector("#releaseBand").innerHTML = `
       <div class="rel-band reveal">
         <div class="rel-copy">
-          <p class="rel-badge">
+          <p class="rel-badge" data-status="${esc(R.status)}">
             <span class="dot" aria-hidden="true"></span>
             ${esc(badge)}
             <span class="rel-sep" aria-hidden="true">·</span>
-            <time datetime="${esc(R.updated)}">${esc(R.status === "launched" ? "Released " : "Updated ")}${esc(relDate(R.updated))}</time>
+            <time datetime="${esc(R.updated)}">${esc(datePrefix)}${esc(relDate(R.updated))}</time>
           </p>
-          <h2 id="rel-h">${esc(R.name)} <span class="rel-ver">v${esc(R.version)}</span></h2>
+          <h2 id="rel-h">${esc(R.name)} <span class="rel-ver">v${esc(R.version)}${esc(channel)}</span></h2>
           <p class="rel-pitch">${esc(R.pitch)}</p>
           <ul class="rel-points">
             ${(R.points || []).map((t) => `<li>${esc(t)}</li>`).join("")}
@@ -604,10 +614,17 @@
     if (wn) {
       wn.hidden = false;
       const t = wn.querySelector(".wn-text");
-      const verb = R.status === "launched" ? "is out" : R.status === "soon" ? "is coming" : "is in development";
+      const verb =
+        R.status === "launched"
+          ? "is out"
+          : R.status === "beta"
+          ? "preview is open"
+          : R.status === "soon"
+          ? "is coming"
+          : "is in development";
       if (t)
         t.innerHTML =
-          `<b>${esc(R.name)} ${esc(shortVer)}</b> ${verb}` +
+          `<b>${esc(R.name)} ${esc(shortVer)}${esc(channel)}</b> ${verb}` +
           (R.status === "launched" ? ` — built with ${esc(R.stack.split(" · ")[0])}` : "");
     }
     wireShots(sec);

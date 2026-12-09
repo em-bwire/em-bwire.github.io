@@ -147,10 +147,13 @@ Two rules keep it honest:
 - **Shapes, not numbers.** The phone mock is drawn from bars, a donut and
   placeholder rows. Inventing a balance or a transaction list on a public launch
   page is a claim you cannot back up, and the shapes read just as well.
-- **"Building" is a real state.** FinAnchor's own README says no production
-  launch is claimed and M7 is blocked, so the band says *in development*, shows
-  a done/pending/blocked readiness strip and states what is not proven. A
-  launch banner here would have contradicted the repository it links to.
+- **The band has four honest states**, not one: `launched`, `beta`, `building`,
+  `soon`. FinAnchor's own README says no production launch is claimed and M7 is
+  blocked, so it is announced as a **beta preview** — a warmer badge, a
+  done/pending/blocked readiness strip, and a note that says it is not on a
+  store. A plain "1.0 is out" banner would have contradicted the repository the
+  same band links to, and the readiness strip turns the gaps into evidence of
+  process rather than a disclaimer.
 
 When the app lands on a store, set `links.store` and the primary button becomes
 "Get the app". Set `active: false` and the whole band disappears.
