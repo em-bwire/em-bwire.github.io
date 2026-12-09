@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — FinAnchor</title>
+<meta name="description" content="How FinAnchor, an offline-first personal finance app for Kenya, collects, uses, stores and deletes your data — including SMS parsing on device and Google user data.">
+<link rel="canonical" href="https://fremwork.me/privacy/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08090d">
+<meta property="og:title" content="Privacy Policy — FinAnchor">
+<meta property="og:description" content="What FinAnchor stores on your device, what leaves it, and how to delete it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fremwork.me/privacy/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2308090d'/><path d='M12 23V9h10M12 16h8' stroke='%2358e0a8' stroke-width='2.6' stroke-linecap='round' fill='none'/></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="subbar">
+  <div class="wrap subbar-inner">
+    <a class="brand" href="../" aria-label="fremwork.me — home">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brandtext">fremwork<span class="dot">.me</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="../financhor/">FinAnchor</a>
+      <a href="../privacy/" aria-current="page">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-hero">
+    <h1>Privacy Policy</h1>
+    <p class="lede">
+      This policy explains what <strong>FinAnchor</strong> — an Android-first,
+      offline-first personal finance app for Kenya — does with your data. It applies
+      to the FinAnchor mobile application and to the Google account features you may
+      choose to connect to it.
+    </p>
+    <div class="doc-meta">
+      <span>Effective 9 December 2026</span>
+      <span>Last updated 9 December 2026</span>
+      <span>Version 1.0</span>
+      <span>Applies to FinAnchor v1.0 (beta)</span>
+    </div>
+  </div>
+
+  <div class="doc-layout">
+    <aside class="doc-toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#summary">The short version</a>
+      <a href="#who">Who we are</a>
+      <a href="#on-device">What stays on your device</a>
+      <a href="#never">What never leaves your phone</a>
+      <a href="#google">Google user data</a>
+      <a href="#cloud">Cloud sync and households</a>
+      <a href="#optional">Optional analytics and crash reports</a>
+      <a href="#backups">Backups and exports</a>
+      <a href="#permissions">Permissions we ask for</a>
+      <a href="#retention">How long we keep data</a>
+      <a href="#deletion">Deleting your data</a>
+      <a href="#rights">Your rights</a>
+      <a href="#security">Security</a>
+      <a href="#children">Children</a>
+      <a href="#changes">Changes to this policy</a>
+      <a href="#contact">Contact</a>
+    </aside>
+
+    <article class="prose">
+      <h2 id="summary">The short version</h2>
+      <div class="callout">
+        <p>
+          <strong>FinAnchor is local-first.</strong> Your ledger, envelopes, accounts and
+          budgets live in a database on your phone. Nothing is uploaded unless you
+          explicitly turn on a cloud feature.
+        </p>
+        <p>
+          SMS messages are read and parsed <strong>on your device</strong> and are never
+          sent to us, to Google, or to any server. We do not sell data, we do not show
+          ads, and we do not use your financial data to train models.
+        </p>
+      </div>
+
+      <p>
+        The rest of this page sets out exactly what is stored, where it lives, who can
+        see it, and how to remove it. If you only read one section, read
+        <a href="#google">Google user data</a> and <a href="#deletion">Deleting your data</a>.
+      </p>
+
+      <h2 id="who">Who we are</h2>
+      <p>
+        FinAnchor is built and operated by <strong>Emmanuel Bwire</strong>, an independent
+        software developer, at <a href="https://fremwork.me/">fremwork.me</a>. For the
+        purposes of the Kenya Data Protection Act, 2019, and equivalent laws elsewhere,
+        we are the data controller for the limited data described in this policy.
+      </p>
+      <p>
+        FinAnchor is currently distributed as a <strong>beta preview</strong>. It is not yet
+        listed on Google Play or any other store, and there is no production service
+        operating behind it.
+      </p>
+
+      <h2 id="on-device">What stays on your device</h2>
+      <p>
+        The following is stored in a local SQLite database inside the app's private
+        storage, readable by FinAnchor and by nothing else on a normal Android device:
+      </p>
+      <ul>
+        <li><strong>Ledger entries</strong> — amount (stored as integer cents), date, direction, account, envelope, and any note you type.</li>
+        <li><strong>Accounts</strong> — names you give your M-Pesa, bank, cash and savings accounts, and their derived balances.</li>
+        <li><strong>Envelopes and monthly plans</strong> — allocations, limits, rollover settings and over-allocation notes.</li>
+        <li><strong>Household membership cache</strong> — which household you belong to, so the app works offline.</li>
+        <li><strong>App settings</strong> — theme, app-lock preference, notification choices, and whether optional features are enabled.</li>
+        <li><strong>Your lock state</strong> — whether app lock is on and when it last unlocked. Your PIN, fingerprint or face data is handled by Android itself and is never seen by FinAnchor.</li>
+      </ul>
+      <p>
+        This data is not backed up by us. If you uninstall FinAnchor or clear its storage,
+        the local database is deleted with it.
+      </p>
+
+      <h2 id="never">What never leaves your phone</h2>
+      <p>
+        These categories are excluded from backups, exports, analytics and crash reports
+        by design, not by configuration:
+      </p>
+      <ul>
+        <li><strong>Raw SMS content</strong> and any parsed text from it.</li>
+        <li><strong>Pending SMS messages</strong> held in the review queue — this buffer is in memory, bounded, and cleared when the app closes.</li>
+        <li><strong>Device identifiers and settings</strong> used by the SMS reader.</li>
+        <li><strong>Access keys and tokens</strong> for the SMS permission.</li>
+      </ul>
+      <p>
+        SMS capture is foreground-only: FinAnchor reads a message when the app is open and
+        the Android SMS permission is granted. It does not read your message history, does
+        not backfill older messages, and does not monitor your inbox in the background.
+        Nothing is added to your ledger until you review the parsed message and approve it.
+      </p>
+
+      <h2 id="google">Google user data</h2>
+      <p>
+        FinAnchor offers Google Sign-In and an optional Google Drive backup. Both are
+        optional; you can use the app entirely offline with no Google account at all.
+      </p>
+      <table>
+        <thead>
+          <tr><th>What we request</th><th>Why</th><th>What we can see</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Basic profile</td>
+            <td>To create and sign you in to your FinAnchor account</td>
+            <td>Your Google account identifier, email address, and — if you grant it — your name and profile picture</td>
+          </tr>
+          <tr>
+            <td>Google Drive (app-created files)</td>
+            <td>To let you back up and restore your own ledger snapshot</td>
+            <td>Only files FinAnchor itself creates, in an app-created folder. FinAnchor cannot list, read or modify anything else in your Drive</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Your email address is used to identify your account, to sign you in, and to
+        associate you with a household if you join one. Your name and picture are shown
+        only to you inside the app. We do not use Google user data for advertising, we do
+        not sell it, we do not use it to build profiles for other purposes, and we do not
+        allow humans to read it except where you have asked us to for support, or where
+        the law requires it.
+      </p>
+      <div class="callout">
+        <p>
+          <strong>Limited Use disclosure.</strong> FinAnchor's use and transfer to any other
+          app of information received from Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
+      </div>
+      <p>
+        You can revoke FinAnchor's access at any time at
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.
+        Revoking access stops future sign-ins and backups; it does not delete a backup file
+        already written to your own Drive — you can delete that file yourself in Drive.
+      </p>
+
+      <h2 id="cloud">Cloud sync and households</h2>
+      <p>
+        Two features can involve a server, and both are opt-in:
+      </p>
+      <ul>
+        <li>
+          <strong>Household sharing.</strong> If you create or join a household, FinAnchor
+          stores household membership and authorisation data in <strong>Supabase</strong>,
+          our database provider. This covers who belongs to the household, their role, and
+          the shared contributions and private-purchase portions you explicitly record.
+          Household members see shared totals and contributions — not your underlying
+          private ledger. Row-level security in the database enforces this.
+        </li>
+        <li>
+          <strong>Cloud backup.</strong> If you connect it, FinAnchor writes a JSON snapshot
+          of your ledger to an app-created folder in your own Google Drive. The snapshot
+          contains your financial records and settings — but never SMS text, the SMS buffer,
+          device settings or access keys. A legacy Supabase-based replica is available as a
+          fallback; where it is used, your rows are protected by row-level security and are
+          readable only by your account.
+        </li>
+      </ul>
+      <p>
+        Data in transit is encrypted with TLS. We do not operate our own servers beyond
+        these providers, and we do not receive a copy of your backups.
+      </p>
+
+      <h2 id="optional">Optional analytics and crash reports</h2>
+      <p>
+        These are <strong>off by default</strong> and have no effect unless a deployment
+        configures them:
+      </p>
+      <ul>
+        <li>
+          <strong>First-party analytics.</strong> Six non-financial events that describe
+          app navigation and state — for example that a screen was opened or a feature was
+          enabled. They never contain amounts, dates of transactions, payees, account names,
+          notes, envelope names, SMS content or email addresses.
+        </li>
+        <li>
+          <strong>Error reporting.</strong> An optional Sentry integration with a strict
+          scrubber that removes financial fields before an event is sent. Native crash
+          reporting is disabled.
+        </li>
+        <li>
+          <strong>Over-the-air updates.</strong> Off by default. If enabled, update delivery
+          is handled by Expo/EAS, which receives app and device metadata — not your ledger.
+        </li>
+      </ul>
+
+      <h2 id="backups">Backups and exports</h2>
+      <p>
+        You can export your ledger as CSV or JSON at any time from inside the app. An export
+        is written to a location you choose on your own device; we never receive a copy.
+        Treat exports as sensitive files — they contain your financial history in plain text.
+      </p>
+
+      <h2 id="permissions">Permissions we ask for</h2>
+      <table>
+        <thead><tr><th>Permission</th><th>Why</th><th>If you decline</th></tr></thead>
+        <tbody>
+          <tr><td>SMS (read)</td><td>To parse M-Pesa and bank messages into a review queue</td><td>Manual entry still works fully; SMS capture is simply unavailable</td></tr>
+          <tr><td>Notifications</td><td>Local reminders and soft-limit alerts, generated on device</td><td>Reminders are not shown; nothing else changes</td></tr>
+          <tr><td>Biometric / device credential</td><td>Optional app lock using the screen lock Android already trusts</td><td>App lock is unavailable; the app still works</td></tr>
+          <tr><td>Network</td><td>Only for the optional sign-in, household and Drive backup features</td><td>Everything except cloud features works offline</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Notifications are generated locally on your phone. FinAnchor has no push backend
+        and does not monitor your balance continuously in the background.
+      </p>
+
+      <h2 id="retention">How long we keep data</h2>
+      <ul>
+        <li><strong>On-device data</strong> — until you delete it in the app, or uninstall FinAnchor.</li>
+        <li><strong>Household data</strong> — while the household exists. If a member deletes their account, shared household history is retained with that member's attribution removed, so other members' records stay accurate. If a household owner deletes their account, the household is archived.</li>
+        <li><strong>Google Drive backups</strong> — until you delete the backup from inside the app or from your Drive.</li>
+        <li><strong>Optional telemetry</strong> — retained by the configured provider for a bounded period set by that deployment's configuration.</li>
+      </ul>
+
+      <h2 id="deletion">Deleting your data</h2>
+      <p>
+        Account deletion is available inside the app, in Settings, and requires a typed
+        confirmation. It attempts, in order:
+      </p>
+      <ol>
+        <li>deletion of your signed-in cloud account,</li>
+        <li>deletion of matching FinAnchor-created files in your Google Drive,</li>
+        <li>deletion of the local database on your device.</li>
+      </ol>
+      <p>
+        Because these steps use different systems, one can succeed while another fails —
+        for example if you are offline, or have already revoked Google access. The app
+        reports which steps completed. If something did not complete, re-run deletion once
+        you are online, or contact us and we will complete it for you.
+      </p>
+      <p>
+        Uninstalling the app deletes local data only. To remove a cloud backup, use the
+        in-app deletion path or delete the file in Google Drive. To remove a household
+        membership, leave the household in the app before deleting your account.
+      </p>
+
+      <h2 id="rights">Your rights</h2>
+      <p>
+        Depending on where you live — including under the Kenya Data Protection Act, 2019,
+        and, where it applies, the EU/UK GDPR — you have the right to:
+      </p>
+      <ul>
+        <li>access the personal data we hold about you;</li>
+        <li>correct data that is inaccurate;</li>
+        <li>delete your data (see above);</li>
+        <li>export your data in a portable format;</li>
+        <li>object to or restrict certain processing;</li>
+        <li>complain to a supervisory authority — in Kenya, the Office of the Data Protection Commissioner.</li>
+      </ul>
+      <p>
+        Most of this you can do yourself in the app: export, correct and delete are all
+        built in. For anything else, contact us using the details below. We answer data
+        requests within 30 days.
+      </p>
+
+      <h2 id="security">Security</h2>
+      <p>
+        Local data is protected by Android's app sandbox, and optionally by app lock using
+        your device credential. Data in transit uses TLS. Cloud rows are protected by
+        row-level security. FinAnchor does not store your Google password, and no secrets
+        are shipped inside the app. No system is perfectly secure — if you believe your
+        data has been compromised, contact us immediately.
+      </p>
+
+      <h2 id="children">Children</h2>
+      <p>
+        FinAnchor is a household financial tool intended for adults. It is not directed to
+        children under 18, and we do not knowingly collect data from them. If you believe a
+        child has used the app, contact us and we will help you remove the data.
+      </p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>
+        We will update this page when the app's data handling changes, and change the
+        effective date above. Material changes will also be noted in the app and in the
+        project's public repository. Continuing to use FinAnchor after a change means you
+        accept the updated policy.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Questions about this policy, or a request about your data:
+      </p>
+      <ul>
+        <li>Email: <a href="mailto:privacy@fremwork.me">privacy@fremwork.me</a></li>
+        <li>Issue tracker: <a href="https://github.com/em-bwire/financhor/issues" target="_blank" rel="noopener">github.com/em-bwire/financhor/issues</a></li>
+        <li>Developer: <a href="https://github.com/em-bwire" target="_blank" rel="noopener">github.com/em-bwire</a></li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="page-foot">
+  <div class="wrap">
+    <span>© 2026 Emmanuel Bwire · FinAnchor</span>
+    <span><a href="../financhor/">FinAnchor</a> · <a href="../terms/">Terms</a> · <a href="../">fremwork.me</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

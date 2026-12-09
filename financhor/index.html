@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAnchor — offline-first personal finance for Kenya</title>
+<meta name="description" content="FinAnchor turns M-Pesa and bank SMS into a reviewed ledger, and a month's income into a zero-based budget a household can keep. Android-first, offline-first, currently in beta.">
+<link rel="canonical" href="https://fremwork.me/financhor/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08090d">
+<meta property="og:title" content="FinAnchor — your money, anchored">
+<meta property="og:description" content="Offline-first personal finance for Kenya: M-Pesa and bank SMS into a reviewed ledger, income into a zero-based budget.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fremwork.me/financhor/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2308090d'/><path d='M16 7v6M12 13h8l-8 10h8' stroke='%232fd6a4' stroke-width='2.4' stroke-linecap='round' fill='none'/></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body style="--accent:#2fd6a4">
+
+<header class="subbar">
+  <div class="wrap subbar-inner">
+    <a class="brand" href="../" aria-label="fremwork.me — home">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brandtext">fremwork<span class="dot">.me</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="../financhor/" aria-current="page">FinAnchor</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="app-hero">
+    <div>
+      <div class="app-badges">
+        <span class="pill" data-status="beta">Beta preview</span>
+        <span class="pill" data-status="shipped">v1.0</span>
+      </div>
+      <h1>Your money, anchored.</h1>
+      <p class="app-tag">
+        An Android-first, offline-first finance app for Kenya. FinAnchor turns M-Pesa and
+        bank SMS into a reviewed ledger, and turns a month's income into a zero-based budget
+        a household can actually keep.
+      </p>
+      <div class="app-badges">
+        <span class="tag">Android-first</span>
+        <span class="tag">Offline-first</span>
+        <span class="tag">React Native · Expo</span>
+        <span class="tag">SQLite</span>
+      </div>
+      <div class="app-actions">
+        <a class="btn primary" href="https://github.com/em-bwire/financhor" target="_blank" rel="noopener">
+          Read the source
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="btn" href="../privacy/">Privacy policy</a>
+      </div>
+    </div>
+    <div class="app-shot">
+      <span class="aura" aria-hidden="true"></span>
+      <div class="phone" aria-hidden="true">
+        <span class="phone-notch"></span>
+        <div class="ps">
+          <div class="ps-top"><span class="ps-av"></span><span class="ps-t"></span><span class="ps-dot"></span></div>
+          <div class="ps-bal"><span class="ps-l"></span><b class="ps-a"></b><span class="ps-d"></span></div>
+          <div class="ps-mid">
+            <div class="ps-donut"></div>
+            <div class="ps-bars">
+              <i style="--h:54%;--i:0"></i><i style="--h:78%;--i:1"></i><i style="--h:42%;--i:2"></i>
+              <i style="--h:68%;--i:3"></i><i style="--h:92%;--i:4"></i><i style="--h:61%;--i:5"></i>
+              <i style="--h:84%;--i:6"></i>
+            </div>
+          </div>
+          <div class="ps-rows"><span></span><span></span><span></span></div>
+          <div class="ps-nav"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:20px 0 10px">
+    <div class="section-head"><h2>What it does</h2><span class="hint">Everything works without a connection</span></div>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Record money in under ten seconds</h3>
+        <p>A keypad built for one hand, with expense, income and transfer entry. Amounts are stored as integer cents, so nothing drifts.</p>
+      </div>
+      <div class="feature">
+        <h3>M-Pesa and bank SMS, reviewed</h3>
+        <p>Messages are parsed on your phone and queued for review. Nothing reaches the ledger until you approve it, and raw SMS never leaves the device.</p>
+      </div>
+      <div class="feature">
+        <h3>Zero-based envelopes</h3>
+        <p>Give every shilling of the month a job. Soft-limit warnings, rollover, and an explanation when an allocation will not fit.</p>
+      </div>
+      <div class="feature">
+        <h3>Accounts with derived balances</h3>
+        <p>M-Pesa, bank, cash and savings, each with a balance calculated from the ledger. Transfers are atomic pairs and never count as spending.</p>
+      </div>
+      <div class="feature">
+        <h3>Household sharing</h3>
+        <p>Track shared contributions and private-purchase portions without exposing the underlying private ledger to other members.</p>
+      </div>
+      <div class="feature">
+        <h3>Privacy controls</h3>
+        <p>Optional app lock with a background timeout, app-wide amount masking including accessibility labels, and CSV/JSON export with typed deletion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:44px 0 0; max-width:74ch">
+    <h2 style="font-size:21px;margin-bottom:14px">How Google is used</h2>
+    <div class="prose" style="font-size:15px">
+      <p>
+        Both Google features are optional — FinAnchor works entirely offline without a
+        Google account.
+      </p>
+      <ul>
+        <li><strong>Sign-in</strong> uses your Google account identifier, email address and, if you grant it, your name and profile picture, to create and authenticate your account.</li>
+        <li><strong>Drive backup</strong> uses access to app-created files only: FinAnchor writes a JSON ledger snapshot to a folder it creates and cannot see anything else in your Drive.</li>
+      </ul>
+      <p>
+        FinAnchor's use and transfer to any other app of information received from Google
+        APIs will adhere to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+        including the Limited Use requirements. The full detail is in the
+        <a href="../privacy/#google">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding:44px 0 0">
+    <h2 style="font-size:21px;margin-bottom:14px">Beta status</h2>
+    <div class="prose" style="font-size:15px;margin-bottom:18px">
+      <p>
+        v1.0 is feature-complete and covered by a local test gate, but device, provider and
+        store evidence is still open. There is no public release and no store listing yet.
+      </p>
+    </div>
+    <ul class="rel-gates" aria-label="Release readiness">
+      <li data-state="done"><span aria-hidden="true"></span>Offline ledger &amp; budget</li>
+      <li data-state="done"><span aria-hidden="true"></span>Reviewed SMS capture</li>
+      <li data-state="pending"><span aria-hidden="true"></span>Device verification</li>
+      <li data-state="pending"><span aria-hidden="true"></span>Cloud providers</li>
+      <li data-state="blocked"><span aria-hidden="true"></span>Store release</li>
+    </ul>
+    <p class="rel-note">
+      Screens and milestone evidence live in the repository:
+      <a href="https://github.com/em-bwire/financhor" target="_blank" rel="noopener">github.com/em-bwire/financhor</a>.
+    </p>
+  </section>
+</main>
+
+<footer class="page-foot">
+  <div class="wrap">
+    <span>© 2026 Emmanuel Bwire · FinAnchor</span>
+    <span><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../">fremwork.me</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
