@@ -32,6 +32,7 @@
     </div>
 
     <nav class="nav" aria-label="Main">
+      <a href="#release">What's new</a>
       <a href="#catalog">Apps</a>
       <a href="#about">About</a>
       <a class="ghost" href="https://github.com/em-bwire" target="_blank" rel="noopener">GitHub</a>
@@ -56,6 +57,16 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
       </a>
     </div>
+    <a class="whatsnew" id="whatsnew" href="#release" hidden>
+      <span class="wn-tag">New</span>
+      <span class="wn-text"></span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <!-- ───────────── release spotlight ───────────── -->
+  <section class="wrap release" id="release" aria-labelledby="rel-h" hidden>
+    <div id="releaseBand"></div>
   </section>
 
   <!-- ───────────── featured ───────────── -->
@@ -125,6 +136,7 @@
 </div>
 
 <script src="data/apps.js"></script>
+<script src="data/release.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@ index.html             markup: hero, featured rail, the shelf, about, case-study
 assets/css/style.css   all styling, including the drawn UI previews
 assets/js/app.js       catalogue rendering, search, filters, hash routing, case studies
 data/apps.js           THE CATALOGUE — one object per app
+data/release.js        THE LAUNCH BAND — one object, sits under the hero
 assets/img/            real screenshots, <slug>.jpg (optional, they win over previews)
 tools/captures/        raw screenshots to be processed
 tools/screenshots.sh   resizes captures into assets/img/
@@ -47,6 +48,31 @@ hero: `movies`, `chat`, `dashboard`, `gallery`, `notes`, `board`, `shop`,
 `recipe`, `qr`, `links`. To add a new one, add a function to `MOCKS` in
 `assets/js/app.js` and a block of CSS to match — everything inside a preview is
 sized in `em`, so it scales from card to hero automatically.
+
+## The release spotlight
+
+`data/release.js` drives the launch band that sits between the hero and the
+featured rail, plus the "New … is out" chip in the hero. Edit that one object:
+
+```js
+window.RELEASE = {
+  active: true,                 // false hides the band and the chip entirely
+  name: "Financhor",
+  version: "1.0.0",
+  status: "launched",           // "launched" | "soon"
+  date: "2026-12-09",
+  platform: "iOS & Android",
+  stack: "React Native",
+  accent: "#2fd6a4",            // tints the band, the phone mock and the check marks
+  pitch: "One sentence about what the app is for.",
+  points: ["Three lines of what is in this release."],
+  links: { store: null, repo: null }   // store null → no dead "Get the app" button
+};
+```
+
+The phone beside the copy is drawn in CSS with shapes only — no invented
+figures and no screenshot required. When `links.store` is set, the primary
+button switches from "Browse the shelf" to "Get the app".
 
 ## Screenshots
 
