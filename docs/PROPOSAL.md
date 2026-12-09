@@ -1,15 +1,25 @@
-# fremwork.me — turning the page into an app store
+# fremwork.me — building an app store for one developer's work
 
-Notes for thinking about the direction. The prototype in the repo root is the
-argument; this file is the reasoning behind it.
+The reasoning behind the site, and what is left to do. The prototype in the
+repo root is the argument; this file is the thinking.
+
+---
+
+## Decisions taken
+
+| Question | Answer |
+| --- | --- |
+| Art direction | **Dark storefront** — per-app accent colour, glassy cards, hand-drawn UI previews inside each poster, motion throughout |
+| Breadth | **Finished work only.** Ten apps. Experiments and coursework stay on GitHub until they earn a card |
+| A click promises | **A case study first** — problem, what I built, a decision worth explaining, what it taught me — with the live demo as the primary button |
+| Screenshots | **Drop-in folder + one command** (`tools/screenshots.sh`), with the drawn preview as the fallback |
 
 ---
 
 ## 1. The core problem is curation, not code
 
-You have **50 public repos**, **7 with a live URL**, and a link tree that says
-"here is everything, good luck." A store is not a bigger list — it is a *smaller*
-list with better evidence. Play Store works because:
+Fifty public repos and seven live URLs is an inventory, not a store. A store is
+a *smaller* list with better evidence. Play Store works because:
 
 | Store does this | because the shopper is asking |
 | --- | --- |
@@ -19,146 +29,119 @@ list with better evidence. Play Store works because:
 | Install button | "Can I use it right now?" |
 | Ratings | "Is it any good?" |
 
-Every one of those maps onto something you can keep honest. Ratings you cannot —
-you have no users yet, and fake stars are the fastest way to lose a technical
-visitor. Replace them with signals you *can* back up:
+Everything except ratings maps cleanly onto work you can honestly present.
+Ratings cannot be faked — you have no users yet, and invented stars are the
+fastest way to lose a technical visitor. So the signals here are ones you can
+back up: **status** (`Live demo` / `Source only`), **year**, **stack**, and one
+honest line about what the project taught you. That last field is the thing no
+portfolio template has.
 
-- **Status pill** — `Live demo` / `In progress` / `Source only` / `Archived`
-- **Year** — "2024" quietly tells someone it is not being maintained
-- **Stack chips** — a recruiter scans for Laravel, React, Django
-- **"What it taught me"** — one honest line. This is the thing no template has,
-  and the thing that makes the page feel like *you* rather than a portfolio theme
-
-Recommendation: **15 shelf apps, plus a single "archive" line linking to GitHub.**
-Frontend Mentor challenges (QR code, social links, recipe page, blog preview,
-product preview) should not each get a card. Pick the best two for a **Lab**
-category, and let the rest live in the repo list.
+The rule that makes the shelf worth browsing: **if it is here, it is finished.**
+Half-built repos stay on GitHub.
 
 ## 2. Do not fake "Install"
 
-They are web apps. The honest primary action is **Open the app** — it fires
-instantly, which is a better demo than an install flow. But make the store-ness
-visible in everything *around* the button: browsing, categories, screenshots,
-status. Store flavour comes from the frame, not the verb.
+These are web apps. The honest primary action is **Open the live demo** — it
+fires instantly, which is a better demo than any install flow. The store feeling
+comes from the frame (browsing, categories, previews, status), not the verb.
 
-If you later want a real install story: a tiny PWA shell that adds each live
-demo to the home screen via a manifest per app. Nice v3, not v1.
+A real install story is a later chapter: a PWA shell with one manifest per app,
+so each demo can be added to a home screen. Nice to have, not the point.
 
 ## 3. Four levels, no more
 
 ```
-Storefront (featured + search + categories)
-   └── Catalogue (the grid)
-          └── App page (poster, screenshots, stack, links)
-                 └── Live demo  |  Source
+Storefront      hero + featured rail + search + category chips
+  └─ The shelf  the grid, filterable, 10 apps
+       └─ Case study   preview, problem, what I built, a decision, what I learned
+            └─ Live demo  |  Source
 ```
 
-Anything deeper (case studies, blog, changelog) belongs at v2. The prototype
-uses a slide-over sheet for level 3 instead of separate pages: one file, no
-routing server, links still shareable via `#/app/movieland`.
+The case study lives in a slide-over sheet rather than a separate page: one file,
+no server routing, and links are still shareable (`#/app/movieland`). Back button
+and Esc both close it. If the catalogue grows past ~25 apps, split the sheet into
+static pages under `/apps/<slug>/` for proper sharing cards and search indexing.
 
-## 4. The data model is the whole architecture
+## 4. Hand-drawn previews instead of placeholder images
 
-Every app is one object in `data/apps.js`:
+Every app's poster is a **miniature of its own interface**, drawn in CSS: a
+poster grid for Movieland, a chat thread for the Gemini clone, a table and a
+chart for EMS, a kanban board for the project manager, a QR card, a queue of
+bubbles. They scale with `em`, so the same markup works at 216px wide in a card
+and 700px wide in the case-study hero.
+
+Why this beats stock images or grey boxes:
+
+- **Nothing looks unfinished before you have screenshots.** This is the single
+  biggest risk with a portfolio launched in an afternoon.
+- **It is honest.** A drawn preview is obviously a preview; a borrowed screenshot
+  is a lie.
+- **It is free and themeable.** No 4MB PNGs, no art direction, and each one picks
+  up the app's accent colour automatically.
+- **Real screenshots win when they arrive.** Drop `assets/img/<slug>.jpg` in and
+  it fades over the drawn preview. 404 means the preview stays. No layout change.
+
+## 5. The data model is the architecture
+
+One object per app in `data/apps.js`:
 
 ```js
 {
-  slug: "movieland",
-  name: "Movieland",
-  tagline: "Find something good to watch, fast.",
-  blurb: "…",
-  category: "web",          // web | fullstack | mobile | lab | learn
-  tech: ["React", "Vite", "REST API"],
-  year: 2024,
-  status: "live",           // live | beta | source | archived
-  accent: "#e5484d",        // the app's colour, used throughout its card
-  motif: "rings",           // generated poster texture
+  slug, name, tagline,
+  category: "fullstack",           // web | fullstack | mobile | lab
+  tech: ["Laravel", "React"], year: 2025,
+  status: "live",                  // live | shipped
+  accent: "#22b8cf",               // the app's colour, used everywhere
+  preview: "board",                // which drawn interface to show
   featured: true,
-  highlights: ["…", "…"],
-  learned: "…",
-  links: { live: "https://…", code: "https://github.com/em-bwire/…" }
+  problem, built: [...], decision, learned,
+  links: { live, code }
 }
 ```
 
-Adding a project = adding twenty lines. No CMS, no build, no database. That is
-worth protecting: a portfolio you do not update is a portfolio that is out of
-date, and friction is why it goes out of date.
+Adding a project is twenty lines. No CMS, no build, no database. That matters
+more than it looks: a portfolio nobody updates is a portfolio that is out of
+date, and friction is the reason.
 
-The generated posters (accent gradient + motif + monogram) mean the site looks
-finished **today**, before you have a single screenshot. Real screenshots then
-slot in on top of the same layout.
+## 6. Design notes
 
-## 5. The actual work ahead is not coding
+- **One accent per app**, carried from the poster into the case study's section
+  numbers, bullet markers and next-app card. Colour becomes a way to tell apps
+  apart, not decoration.
+- **Dark base, light previews.** Every mini interface is a light surface on a
+  dark poster — high contrast, and it reads like a real product screenshot.
+- **Motion with a job:** cards rise as they enter the viewport; the preview
+  straightens and lifts under the cursor; aura drifts behind the poster; chart
+  bars grow once; typing dots blink; the close button rotates. Nothing loops in
+  the reader's peripheral vision except the slow aura.
+- **Reduced motion is respected.** `prefers-reduced-motion` kills animation and
+  reveals everything immediately.
+- **Type:** system stack only. No webfont request, no layout shift, no CDN.
 
-It is, in order of impact:
-
-1. **Screenshots.** 15 apps × 1–2 shots. Take them at 1440px wide, crop to the
-   interesting part, save as `assets/img/<slug>.jpg`. This is 80% of the
-   perceived quality.
-2. **Taglines.** "A movie browser using React" → "Find something good to watch,
-   fast." Benefit, not inventory.
-3. **Blurbs.** What it does, for whom, in three sentences. No "utilising
-   cutting-edge technologies."
-4. **`learned` lines.** One sentence each, true ones.
-5. **A hero screenshot or GIF** for the three featured apps.
-
-## 6. Design directions
-
-**A. Dark storefront** *(built — see `index.html`)*
-Near-black base, one accent colour per app, poster tiles, dense grid. Reads as a
-product surface, flatters screenshots, hides weak imagery well.
-
-**B. Light and storefront-literal**
-White cards, soft shadows, category rows, bigger covers. Closest to Play Store.
-Risk: without real screenshots it looks like an empty template.
-
-**C. OS / launcher**
-A dark "desktop" of app icons with a Start-menu search. Playful, memorable, and
-the search box becomes the centrepiece. Risk: gimmick; harder to read a catalogue.
-
-**D. Editorial gallery**
-Large type, wide margins, few apps, generous white space. Best if you want to be
-read as a designer. Worst if the catalogue grows past twenty items.
-
-Current pick: **A**. It survives missing screenshots, scales to 40 apps, and keeps
-the focus on the apps rather than on the site.
-
-## 7. Technical choices (and why)
+## 7. Technical choices
 
 - **Zero dependencies.** One CSS file, one JS file, no framework. Nothing to
-  rebuild in three years, nothing to break on a GitHub Pages runner.
-- **`.nojekyll`.** GitHub Pages runs Jekyll by default; this opts out so folder
-  names starting with `_` never get eaten.
-- **Relative paths.** Works at `em-bwire.github.io` *and* at `fremwork.me`
-  without a rebuild. `CNAME` stays in place.
-- **Hash routing.** `#/app/movieland` is shareable with no server config.
-- **Accessibility floor.** Skip link, visible focus rings, real links not
-  click-handlers on divs, `aria-modal` on the sheet, Esc to close,
-  `prefers-reduced-motion` respected.
-- **No external fonts or CDNs.** System font at full speed, nothing to leak.
+  rebuild in three years.
+- **`.nojekyll`.** GitHub Pages otherwise runs Jekyll and quietly eats `_`
+  folders.
+- **Relative paths.** Works at `fremwork.me` and at `em-bwire.github.io` with no
+  rebuild. `CNAME` stays.
+- **Hash routing.** Shareable app links with no server configuration.
+- **Accessibility floor.** Skip link, visible focus rings, real links instead of
+  click-handled divs, `aria-modal` sheet, Esc to close, `/` to focus search.
+- **The catalogue is a `<script>`, not `fetch()`** — so `index.html` works opened
+  straight off the disk, on a plane, or from a USB stick.
 
-### Later, if you want it
-- ⌘K / Spotlight-style launcher over the catalogue
-- A "What's new" changelog feed — the most store-like thing missing today
-- Separate `/apps/<slug>` pages with Open Graph images for real sharing
-- PWA manifest + offline reading of app pages
-- Auto-check the live demo URLs and flip a status pill to `Archived` when one dies
+## 8. What is actually left (in order of impact)
 
-## 8. Naming
-
-"Store" is fine as a metaphor but avoid the trademark (Play Store / App Store).
-Options that fit the domain: **fremwork apps**, **The Shelf**, **fremwork /apps**,
-**Launcher**. The prototype uses the domain mark plus "everything I built, open
-for a look."
-
----
-
-## Open questions
-
-1. **Art direction** — stay dark, go light/Play-Store-literal, or try the
-   OS-launcher idea?
-2. **Breadth** — 12–15 curated, or all 50 with an archive section?
-3. **What should a click promise** — the live demo (current), or a short case
-   study with the demo as a secondary button?
-4. **Do you want screenshots wired in now** — a drop-in folder convention plus a
-   simple script that resizes them?
+1. **Screenshots.** 10 apps, one good capture each, 1440px wide, top of the page
+   cropped. `tools/screenshots.sh` resizes and strips them. This is most of the
+   remaining perceived quality.
+2. **Read the case studies as if you were the reviewer.** The prose is written to
+   match each repo, but it is written by someone who did not sit in the room —
+   correct the details, and keep the `decision` paragraphs, they are the best
+   part of the page.
+3. **Verify the seven live demos still answer.** A dead "Open the live demo"
+   button costs more trust than having no button.
+4. Optional next: a changelog feed ("What's new"), `/apps/<slug>/` pages with
+   Open Graph images, a PWA manifest, ⌘K launcher search.

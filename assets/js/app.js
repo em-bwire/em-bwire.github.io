@@ -1,29 +1,29 @@
 /* ============================================================
-   fremwork.me — tiny storefront engine
+   fremwork.me — storefront engine
    No dependencies, no build step. Reads window.CATALOG.
-   Routing is a single hash check, so links are shareable and the
-   browser Back button does the obvious thing.
+   Every app gets a hand-built UI preview (pure CSS, scales with
+   font-size) and a case study in a slide-over sheet.
    ============================================================ */
 (function () {
   "use strict";
 
   const APPS = (window.CATALOG && window.CATALOG.apps) || [];
-  const UPDATED = (window.CATALOG && window.CATALOG.updated) || "";
 
   const CATS = [
     { id: "all", label: "All" },
     { id: "web", label: "Web apps" },
     { id: "fullstack", label: "Full-stack" },
     { id: "mobile", label: "Mobile" },
-    { id: "lab", label: "Lab" },
-    { id: "learn", label: "Learning" }
+    { id: "lab", label: "Challenges" }
   ];
 
-  const STATUS = {
-    live: "Live demo",
-    beta: "In progress",
-    source: "Source only",
-    archived: "Archived"
+  const STATUS = { live: "Live demo", shipped: "Source only", beta: "In progress" };
+
+  const TYPE = {
+    web: "Web application",
+    fullstack: "Full-stack application",
+    mobile: "Mobile application",
+    lab: "Front-end challenge"
   };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -33,51 +33,179 @@
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
     );
 
-  /* ---------- shared fragments ---------- */
+  /* =========================================================
+     1. UI previews — miniature interfaces, drawn in CSS
+     ========================================================= */
 
-  // Abstract poster per app: motif texture + monogram, tinted by accent.
-  function art(app) {
-    const monogram = app.name.replace(/[^A-Za-z]/g, "").slice(0, 1).toUpperCase();
-    return `<div class="art" data-motif="${esc(app.motif || "grid")}" style="--a:${esc(
-      app.accent || "#58e0a8"
-    )}" aria-hidden="true"><span class="glyph">${esc(monogram)}<span>.</span></span></div>`;
+  const chrome = (extra) => `
+    <div class="m-top">
+      <span class="m-logo"></span>
+      <span class="m-links"><i></i><i></i><i></i></span>
+      ${extra || '<span class="m-cta"></span>'}
+    </div>`;
+
+  const MOCKS = {
+    movies: () => `
+      ${chrome()}
+      <div class="m-body">
+        <div class="m-searchbar"><i></i></div>
+        <div class="m-posters">${"<i></i>".repeat(8)}</div>
+      </div>`,
+
+    chat: () => `
+      <div class="m-split">
+        <aside class="m-rail">
+          <span class="m-logo"></span>
+          <i></i><i></i><i></i><i></i>
+        </aside>
+        <div class="m-thread">
+          <span class="bub bub--in" style="width:64%"></span>
+          <span class="bub bub--out" style="width:78%"></span>
+          <span class="bub bub--in" style="width:88%"></span>
+          <span class="bub bub--in" style="width:46%"></span>
+          <span class="typing"><i></i><i></i><i></i></span>
+        </div>
+      </div>`,
+
+    dashboard: () => `
+      ${chrome()}
+      <div class="m-body">
+        <div class="m-stats"><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
+        <div class="m-chart">${[38, 62, 45, 78, 54, 88, 66, 94]
+          .map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`)
+          .join("")}</div>
+        <div class="m-rows"><span></span><span></span><span></span></div>
+      </div>`,
+
+    gallery: () => `
+      <div class="m-body m-body--tight">
+        <div class="m-photo"></div>
+        <div class="m-cards"><span><b></b><i></i></span><span><b></b><i></i></span></div>
+      </div>`,
+
+    notes: () => `
+      <div class="m-split">
+        <aside class="m-list">
+          <span class="on"></span><span></span><span></span><span></span><span></span>
+        </aside>
+        <div class="m-editor">
+          <b></b><i></i><i></i><i class="short"></i><i></i><i class="short"></i>
+        </div>
+      </div>`,
+
+    board: () => `
+      <div class="m-board">
+        <div class="m-col"><span></span><span></span><span></span></div>
+        <div class="m-col"><span class="hot"></span><span></span></div>
+        <div class="m-col"><span></span><span></span></div>
+      </div>`,
+
+    shop: () => `
+      ${chrome('<span class="m-cart"><i></i></span>')}
+      <div class="m-body">
+        <div class="m-products">
+          <span><b></b><i></i></span><span><b></b><i></i></span><span><b></b><i></i></span>
+        </div>
+        <div class="m-lines"><i></i><i></i></div>
+      </div>`,
+
+    recipe: () => `
+      <div class="m-body m-body--tight">
+        <div class="m-photo m-photo--wide"></div>
+        <div class="m-text"><b></b><i></i><i></i><i class="short"></i></div>
+      </div>`,
+
+    qr: () => `
+      <div class="m-body m-body--centre">
+        <div class="m-qr"></div>
+        <div class="m-text m-text--centre"><b></b><i></i><i class="short"></i></div>
+      </div>`,
+
+    links: () => `
+      <div class="m-body m-body--centre">
+        <div class="m-avatar"></div>
+        <div class="m-text m-text--centre"><b style="width:50%"></b><i style="width:36%"></i></div>
+        <span class="m-pill"></span><span class="m-pill"></span><span class="m-pill"></span>
+      </div>`
+  };
+
+  // Poster: accent wash + soft aura + the floating preview window.
+  function poster(app, opts) {
+    const o = opts || {};
+    const mock = (MOCKS[app.preview] || MOCKS.movies)();
+    const body = `<div class="mock mock--${esc(app.preview)}">${mock}</div>`;
+    // A real screenshot wins over the drawn preview if one exists.
+    const shot = `<img class="shot-img" src="assets/img/${esc(app.slug)}.jpg" alt="" loading="lazy" decoding="async">`;
+    return `<div class="art${o.tall ? " art--tall" : ""}" style="--a:${esc(app.accent)}">
+      <span class="aura" aria-hidden="true"></span>
+      <span class="poster-grid" aria-hidden="true"></span>
+      ${o.browser ? browserFrame(app, body) : body}
+      ${shot}
+    </div>`;
   }
 
-  function pill(status) {
-    const s = STATUS[status] ? status : "source";
+  function browserFrame(app, body) {
+    const host = app.links && app.links.live ? app.links.live.replace(/^https?:\/\//, "") : "localhost:8000";
+    return `<div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">${esc(host)}</span></div>
+      <div class="browser-view">${body}</div>
+    </div>`;
+  }
+
+  // If assets/img/<slug>.jpg exists it fades in over the drawn preview;
+  // if it 404s the <img> is removed and the preview stays.
+  function wireShots(root) {
+    (root || document).querySelectorAll(".shot-img:not([data-wired])").forEach((img) => {
+      img.dataset.wired = "1";
+      img.addEventListener("load", () => {
+        const art = img.closest(".art");
+        if (art) art.classList.add("has-img");
+      });
+      img.addEventListener("error", () => img.remove());
+    });
+  }
+
+  const pill = (status) => {
+    const s = STATUS[status] ? status : "shipped";
     return `<span class="pill" data-status="${s}">${esc(STATUS[s])}</span>`;
-  }
+  };
 
-  function tags(list) {
-    return `<div class="tech">${(list || [])
+  const tags = (list, n) =>
+    `<div class="tech">${(list || [])
+      .slice(0, n || 99)
       .map((t) => `<span class="tag">${esc(t)}</span>`)
       .join("")}</div>`;
-  }
 
   const arrow =
     '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 
-  /* ---------- featured rail ---------- */
+  /* =========================================================
+     2. Featured rail
+     ========================================================= */
 
   const featHost = $("#featGrid");
   if (featHost) {
     featHost.innerHTML = APPS.filter((a) => a.featured)
       .slice(0, 3)
       .map(
-        (app) => `
-      <a class="feat" href="#/app/${esc(app.slug)}" style="--a:${esc(app.accent)}">
-        ${art(app)}
+        (app, i) => `
+      <a class="feat reveal" href="#/app/${esc(app.slug)}" style="--a:${esc(
+          app.accent
+        )};--d:${i * 90}ms">
+        ${poster(app, { tall: i === 0 })}
         <div class="body">
-          <h3>${esc(app.name)} ${pill(app.status)}</h3>
+          <h3>${esc(app.name)} <span class="h3pill">${pill(app.status)}</span></h3>
           <p>${esc(app.tagline)}</p>
-          <div class="row">${tags(app.tech.slice(0, 3))}</div>
+          <div class="row">${tags(app.tech, 3)}</div>
         </div>
       </a>`
       )
       .join("");
   }
 
-  /* ---------- filters + grid ---------- */
+  /* =========================================================
+     3. Filters + grid
+     ========================================================= */
 
   let activeCat = "all";
   let query = "";
@@ -103,9 +231,10 @@
     const hay = [
       app.name,
       app.tagline,
-      app.blurb,
-      catLabel(app.category),
-      (app.tech || []).join(" ")
+      app.problem,
+      TYPE[app.category] || app.category,
+      (app.tech || []).join(" "),
+      app.year
     ]
       .join(" ")
       .toLowerCase();
@@ -116,21 +245,26 @@
       .every((term) => hay.includes(term));
   }
 
-  function renderGrid() {
-    const grid = $("#grid");
-    if (!grid) return;
-
-    const list = APPS.filter(matches).sort((a, b) => {
+  const sorted = (list) =>
+    list.slice().sort((a, b) => {
       if (a.status === "live" && b.status !== "live") return -1;
       if (b.status === "live" && a.status !== "live") return 1;
       return (b.year || 0) - (a.year || 0);
     });
 
+  function renderGrid() {
+    const grid = $("#grid");
+    if (!grid) return;
+
+    const list = sorted(APPS.filter(matches));
+
     grid.innerHTML = list
       .map(
-        (app) => `
-      <a class="card" href="#/app/${esc(app.slug)}" style="--a:${esc(app.accent)}">
-        ${art(app)}
+        (app, i) => `
+      <a class="card reveal" href="#/app/${esc(app.slug)}" style="--a:${esc(app.accent)};--d:${
+          (i % 4) * 70
+        }ms">
+        ${poster(app)}
         <div class="body">
           <h3>${esc(app.name)}</h3>
           <p class="tagline">${esc(app.tagline)}</p>
@@ -150,11 +284,17 @@
     if (rc) {
       rc.textContent = query
         ? `${list.length} result${list.length === 1 ? "" : "s"} for “${query}”`
-        : `Showing ${list.length} of ${APPS.length} apps`;
+        : `${list.length} finished app${list.length === 1 ? "" : "s"} on the shelf`;
     }
+
+    wireShots(grid);
+    if (query) grid.querySelectorAll(".reveal").forEach((n) => n.classList.add("in"));
+    revealNow(grid);
   }
 
-  /* ---------- detail sheet ---------- */
+  /* =========================================================
+     4. Case-study sheet
+     ========================================================= */
 
   const sheet = $("#sheet");
   const sheetBody = $("#sheetBody");
@@ -166,98 +306,141 @@
       label
     )}${arrow}</a>`;
 
-  function renderDetail(app) {
+  function renderCase(app) {
     const live = app.links && app.links.live;
-    sheetBody.innerHTML = `
-      <div class="d-hero" style="--a:${esc(app.accent)}">${art(app)}</div>
-      <div class="d-body" style="--a:${esc(app.accent)}">
-        <div class="d-head">
-          <h2 id="sheetTitle">${esc(app.name)}</h2>
-          <p class="d-tag">${esc(app.tagline)}</p>
-          <div class="d-actions">
-            ${live ? linkBtn(live, "Open the app", true) : ""}
-            ${app.links && app.links.code ? linkBtn(app.links.code, "View source", false) : ""}
-          </div>
-        </div>
+    const idx = APPS.findIndex((a) => a.slug === app.slug);
+    const next = APPS[(idx + 1) % APPS.length];
 
-        <dl class="d-dl">
+    sheetBody.innerHTML = `
+      <div class="case-hero">${poster(app, { browser: true })}</div>
+
+      <div class="case-body" style="--a:${esc(app.accent)}">
+        <header class="case-head">
+          <p class="case-kicker">${esc(TYPE[app.category] || "Application")} · ${esc(app.year)}</p>
+          <h2 id="sheetTitle">${esc(app.name)}</h2>
+          <p class="case-tag">${esc(app.tagline)}</p>
+          <div class="case-actions">
+            ${live ? linkBtn(live, "Open the live demo", true) : ""}
+            ${app.links && app.links.code ? linkBtn(app.links.code, "Read the source", !live) : ""}
+          </div>
+        </header>
+
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>Design &amp; build</dd></div>
           <div><dt>Status</dt><dd>${pill(app.status)}</dd></div>
-          <div><dt>Category</dt><dd>${esc(catLabel(app.category))}</dd></div>
-          <div><dt>Year</dt><dd>${esc(app.year)}</dd></div>
           <div><dt>Stack</dt><dd>${esc((app.tech || []).join(" · "))}</dd></div>
         </dl>
 
-        <div class="d-section">
-          <h3>What it is</h3>
-          <p>${esc(app.blurb)}</p>
-        </div>
+        <section class="case-sec">
+          <p class="sec-label"><span>01</span> The problem</p>
+          <p class="lead">${esc(app.problem)}</p>
+        </section>
+
+        <section class="case-sec">
+          <p class="sec-label"><span>02</span> What I built</p>
+          <ol class="built">
+            ${(app.built || []).map((b) => `<li>${esc(b)}</li>`).join("")}
+          </ol>
+        </section>
 
         ${
-          app.highlights && app.highlights.length
-            ? `<div class="d-section"><h3>What's inside</h3><ul class="hl">${app.highlights
-                .map((h) => `<li>${esc(h)}</li>`)
-                .join("")}</ul></div>`
+          app.decision
+            ? `<section class="case-sec">
+                 <p class="sec-label"><span>03</span> A decision worth explaining</p>
+                 <p class="body-text">${esc(app.decision)}</p>
+               </section>`
             : ""
         }
 
         ${
           app.learned
-            ? `<div class="d-section"><h3>What it taught me</h3><p class="note">${esc(
-                app.learned
-              )}</p></div>`
+            ? `<section class="case-sec">
+                 <p class="sec-label"><span>04</span> What it taught me</p>
+                 <blockquote class="learned">${esc(app.learned)}</blockquote>
+               </section>`
             : ""
         }
 
-        ${
-          live
-            ? `<div class="shot">
-                 <div class="shot-bar"><i></i><i></i><i></i>
-                   <span class="shot-url">${esc(live.replace(/^https?:\/\//, ""))}</span>
-                 </div>
-                 <div class="shot-body"><p class="ph"><b>Screenshot slot</b>
-                   Drop an image at assets/img/${esc(app.slug)}.jpg and it shows up here.</p></div>
-               </div>`
-            : `<div class="d-section"><h3>Try it</h3><p class="muted">No live deployment for this one — clone the repo and run it locally.</p></div>`
-        }
+        <nav class="case-next" aria-label="More apps">
+          <a href="#/app/${esc(next.slug)}" style="--a:${esc(next.accent)}">
+            <span class="next-label">Next on the shelf</span>
+            <span class="next-name">${esc(next.name)} ${pill(next.status)}</span>
+            <span class="next-tag">${esc(next.tagline)}</span>
+          </a>
+        </nav>
       </div>`;
   }
 
-  function showDetail(app) {
-    lastFocus = document.activeElement;
-    renderDetail(app);
+  function showCase(app) {
+    const active = document.activeElement;
+    if (active && !sheet.contains(active)) lastFocus = active;
+    renderCase(app);
     sheet.hidden = false;
     document.body.style.overflow = "hidden";
     panel.scrollTop = 0;
     document.title = `${app.name} — fremwork.me`;
-    const closeBtn = $(".sheet-close");
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    wireShots(sheetBody);
+    const btn = $(".sheet-close");
+    if (btn) btn.focus({ preventScroll: true });
+    // restart the sheet animation on every open
+    panel.style.animation = "none";
+    void panel.offsetWidth;
+    panel.style.animation = "";
   }
 
-  function hideDetail() {
+  function hideCase() {
     if (sheet.hidden) return;
     sheet.hidden = true;
     document.body.style.overflow = "";
     document.title = "fremwork — apps by Emmanuel Bwire";
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    lastFocus = null;
   }
 
   function route() {
     const m = (location.hash || "").match(/^#\/app\/([\w-]+)$/);
-    if (!m) {
-      hideDetail();
-      return;
-    }
+    if (!m) return hideCase();
     const app = APPS.find((a) => a.slug === m[1]);
-    if (app) showDetail(app);
-    else hideDetail();
+    if (app) showCase(app);
+    else hideCase();
   }
 
   function closeSheet() {
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-    hideDetail();
+    hideCase();
   }
 
-  /* ---------- wiring ---------- */
+  /* =========================================================
+     5. Reveal on scroll
+     ========================================================= */
+
+  const io =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+        )
+      : null;
+
+  function revealNow(root) {
+    const nodes = (root || document).querySelectorAll(".reveal:not(.in)");
+    if (!io) {
+      nodes.forEach((n) => n.classList.add("in"));
+      return;
+    }
+    nodes.forEach((n) => io.observe(n));
+  }
+
+  /* =========================================================
+     6. Wiring
+     ========================================================= */
 
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]")) {
@@ -305,22 +488,21 @@
 
   window.addEventListener("hashchange", route);
 
-  /* ---------- boot ---------- */
+  /* =========================================================
+     7. Boot
+     ========================================================= */
 
   renderFilters();
   renderGrid();
   route();
+  wireShots(document);
+  revealNow(document);
 
+  const n = APPS.length;
   const count = $("#appcount");
-  if (count) count.textContent = `${APPS.length} apps`;
-
-  const upd = $("#updated");
-  if (upd && UPDATED) {
-    upd.textContent = new Date(UPDATED + "T00:00:00").toLocaleDateString(undefined, {
-      month: "short",
-      year: "numeric"
-    });
-  }
+  if (count) count.textContent = `${n} app${n === 1 ? "" : "s"}`;
+  const fact = $("#factcount");
+  if (fact) fact.textContent = n;
 
   const yr = $("#year");
   if (yr) yr.textContent = new Date().getFullYear();
