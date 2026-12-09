@@ -494,12 +494,155 @@
     document.querySelectorAll(".reveal:not(.in)").forEach((n) => n.classList.add("in"));
   }, 1400);
 
+
   /* =========================================================
-     7. Boot
+     7. Release spotlight
+     ========================================================= */
+
+  // A phone with a drawn finance UI. Shapes only — no invented
+  // numbers, no screenshots needed.
+  function phoneMock() {
+    return `
+      <div class="phone" aria-hidden="true">
+        <span class="phone-notch"></span>
+        <div class="ps">
+          <div class="ps-top"><span class="ps-av"></span><span class="ps-t"></span><span class="ps-dot"></span></div>
+          <div class="ps-bal"><span class="ps-l"></span><b class="ps-a"></b><span class="ps-d"></span></div>
+          <div class="ps-mid">
+            <div class="ps-donut"></div>
+            <div class="ps-bars">
+              ${[54, 78, 42, 68, 92, 61, 84].map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join("")}
+            </div>
+          </div>
+          <div class="ps-rows"><span></span><span></span><span></span></div>
+          <div class="ps-nav"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>`;
+  }
+
+  function renderRelease() {
+    const R = window.RELEASE;
+    const sec = $("#release");
+    if (!R || !R.active || !sec || !$("#releaseBand")) return;
+
+    const shortVer = String(R.version || "").replace(/^(\d+\.\d+)\.\d+$/, "$1");
+    const channel = R.channel ? " " + R.channel : "";
+    const store = R.links && R.links.store;
+    const repo = R.links && R.links.repo;
+
+    // The main action has to be a real destination, never a promise.
+    const primary = store
+      ? { href: store, label: "Get the app" }
+      : repo
+      ? { href: repo, label: "Read the source" }
+      : { href: "#catalog", label: "Browse the shelf" };
+
+    const badge =
+      R.badge ||
+      (R.status === "launched"
+        ? "New release"
+        : R.status === "soon"
+        ? "Coming soon"
+        : R.status === "beta"
+        ? "Beta preview"
+        : R.stage || "In development");
+
+    const datePrefix = R.status === "launched" ? "Released " : R.status === "beta" ? "" : "Updated ";
+
+    const shots = (R.screenshots || []).filter(Boolean);
+
+    sec.hidden = false;
+    sec.style.setProperty("--a", R.accent || "#2fd6a4");
+    sec.querySelector("#releaseBand").innerHTML = `
+      <div class="rel-band reveal">
+        <div class="rel-copy">
+          <p class="rel-badge" data-status="${esc(R.status)}">
+            <span class="dot" aria-hidden="true"></span>
+            ${esc(badge)}
+            <span class="rel-sep" aria-hidden="true">·</span>
+            <time datetime="${esc(R.updated)}">${esc(datePrefix)}${esc(relDate(R.updated))}</time>
+          </p>
+          <h2 id="rel-h">${esc(R.name)} <span class="rel-ver">v${esc(R.version)}${esc(channel)}</span></h2>
+          <p class="rel-pitch">${esc(R.pitch)}</p>
+          <ul class="rel-points">
+            ${(R.points || []).map((t) => `<li>${esc(t)}</li>`).join("")}
+          </ul>
+          ${
+            R.gates && R.gates.length
+              ? `<ul class="rel-gates" aria-label="Release readiness">
+                   ${R.gates
+                     .map(
+                       (g) =>
+                         `<li data-state="${esc(g.state)}"><span aria-hidden="true"></span>${esc(g.label)}</li>`
+                     )
+                     .join("")}
+                 </ul>`
+              : ""
+          }
+          ${R.note ? `<p class="rel-note">${esc(R.note)}</p>` : ""}
+          <div class="rel-foot">
+            <div class="rel-cta">
+              <a class="btn primary" href="${esc(primary.href)}"${
+                primary.href.startsWith("#") ? "" : ' target="_blank" rel="noopener"'
+              }>${esc(primary.label)}${arrow}</a>
+              ${
+                store && repo
+                  ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">Source${arrow}</a>`
+                  : ""
+              }
+            </div>
+            <dl class="rel-meta">
+              <div><dt>Platform</dt><dd>${esc(R.platform)}</dd></div>
+              <div><dt>Built with</dt><dd>${esc(R.stack)}</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="rel-art">
+          <span class="aura" aria-hidden="true"></span>
+          ${phoneMock()}
+        </div>
+      </div>
+      ${
+        shots.length
+          ? `<div class="rel-shots" aria-label="${esc(R.name)} screens">
+               ${shots.map((src) => `<figure class="rel-shot"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></figure>`).join("")}
+             </div>`
+          : ""
+      }`;
+
+    const wn = $("#whatsnew");
+    if (wn) {
+      wn.hidden = false;
+      const t = wn.querySelector(".wn-text");
+      const verb =
+        R.status === "launched"
+          ? "is out"
+          : R.status === "beta"
+          ? "preview is open"
+          : R.status === "soon"
+          ? "is coming"
+          : "is in development";
+      if (t)
+        t.innerHTML =
+          `<b>${esc(R.name)} ${esc(shortVer)}${esc(channel)}</b> ${verb}` +
+          (R.status === "launched" ? ` — built with ${esc(R.stack.split(" · ")[0])}` : "");
+    }
+    wireShots(sec);
+  }
+
+  function relDate(d) {
+    if (!d) return "";
+    const dt = new Date(d + "T00:00:00");
+    return isNaN(dt) ? d : dt.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  /* =========================================================
+     8. Boot
      ========================================================= */
 
   renderFilters();
   renderGrid();
+  renderRelease();
   route();
   wireShots(document);
   revealNow(document);

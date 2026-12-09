@@ -13,6 +13,7 @@ repo root is the argument; this file is the thinking.
 | Breadth | **Finished work only.** Ten apps. Experiments and coursework stay on GitHub until they earn a card |
 | A click promises | **A case study first** — problem, what I built, a decision worth explaining, what it taught me — with the live demo as the primary button |
 | Screenshots | **Drop-in folder + one command** (`tools/screenshots.sh`), with the drawn preview as the fallback |
+| Releases | A **launch band** under the hero plus a chip in the hero, driven by `data/release.js` so an announcement is a data edit, not a redesign |
 
 ---
 
@@ -132,7 +133,32 @@ date, and friction is the reason.
 - **The catalogue is a `<script>`, not `fetch()`** — so `index.html` works opened
   straight off the disk, on a plane, or from a USB stick.
 
-## 8. What is actually left (in order of impact)
+## 8. The release spotlight
+
+Announcing an app is a different job from shelving it: it needs a date, a
+version, a phone, and a reason to look now. So it is a separate band between the
+hero and the catalogue, with a quiet pointer in the hero itself (the store
+pattern: one loud thing, one small signpost).
+
+Two rules keep it honest:
+
+- **No dead buttons.** `links.store` is `null` until the app is actually listed;
+  the primary button then falls back to "Browse the shelf" instead of pretending.
+- **Shapes, not numbers.** The phone mock is drawn from bars, a donut and
+  placeholder rows. Inventing a balance or a transaction list on a public launch
+  page is a claim you cannot back up, and the shapes read just as well.
+- **The band has four honest states**, not one: `launched`, `beta`, `building`,
+  `soon`. FinAnchor's own README says no production launch is claimed and M7 is
+  blocked, so it is announced as a **beta preview** — a warmer badge, a
+  done/pending/blocked readiness strip, and a note that says it is not on a
+  store. A plain "1.0 is out" banner would have contradicted the repository the
+  same band links to, and the readiness strip turns the gaps into evidence of
+  process rather than a disclaimer.
+
+When the app lands on a store, set `links.store` and the primary button becomes
+"Get the app". Set `active: false` and the whole band disappears.
+
+## 9. What is actually left (in order of impact)
 
 1. **Screenshots.** 10 apps, one good capture each, 1440px wide, top of the page
    cropped. `tools/screenshots.sh` resizes and strips them. This is most of the
