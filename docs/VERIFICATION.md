@@ -21,16 +21,35 @@ Also added: `robots.txt` and `sitemap.xml`, so the crawler can find all four pag
 
 ## Step 1 — prove you own the domain
 
+### What the DNS actually shows (checked 9 Dec 2026)
+
+| Record | Value | Verdict |
+|---|---|---|
+| `fremwork.me` A | 185.199.108–111.153 | ✓ GitHub Pages |
+| `fremwork.me` NS | `dns1/dns2.registrar-servers.com` | Namecheap DNS — edit records there, not at GitHub |
+| `fremwork.me` TXT | `v=spf1 include:spf.efwd.registrar-servers.com ~all` | **No `google-site-verification` record** — this is the whole failure |
+| `fremwork.me` MX | `eforward1–5.registrar-servers.com` | ✓ Namecheap Email Forwarding already active, so `privacy@fremwork.me` takes minutes to create |
+| GitHub Pages | cname `fremwork.me`, https enforced, cert approved (exp 2027-03-09) | ✓ nothing wrong on the hosting side |
+
+So the site is correctly served on the domain; the only missing piece is proof of
+ownership. Run `./tools/check-domain.sh` at any time to re-check all of the above,
+including whether a new TXT record has propagated.
+
 Do this **with the same Google account that owns the Cloud project**. Two methods;
 the first is the most durable.
 
 ### Option A — DNS (recommended, covers every URL on the domain)
 
 1. Go to <https://search.google.com/search-console> → **Add property** → choose **Domain**.
-2. Enter `fremwork.me`.
+2. Enter `fremwork.me` (the apex — a `www` property will not satisfy Google here).
 3. Google gives you a TXT record like `google-site-verification=abc123…`.
-4. Add it at your DNS provider (where fremwork.me's nameservers live) as a TXT record on the apex `@` with that value.
-5. Come back to Search Console and press **Verify**. DNS can take a few minutes to propagate.
+4. At Namecheap: **Domain List → Manage → Advanced DNS → Add New Record** →
+   Type **TXT Record**, Host **`@`**, Value `google-site-verification=…`, TTL **Automatic**.
+   `fremwork.me` resolves through `registrar-servers.com`, so Namecheap is where this goes.
+5. **Add a new record — do not edit the SPF record.** Multiple TXT records coexist on the
+   apex; overwriting the SPF one breaks your email forwarding.
+6. Back in Search Console press **Verify**. Usually a few minutes; propagation is quick on
+   Namecheap's anycast DNS. `./tools/check-domain.sh` will show the record the moment it lands.
 
 ### Option B — HTML file or meta tag (works because GitHub Pages serves the root)
 
@@ -43,7 +62,16 @@ the first is the most durable.
    waiting in the `<head>`).
 
 Verify, then **wait 24 hours** before retrying the OAuth verification — Google's systems
-cache the ownership state.
+cache the ownership state. This is stated in the rejection email and it is not optional:
+retrying before then gives the same error even with a perfect record.
+
+Two traps worth avoiding:
+
+- **Same Google account.** The Search Console property must belong to an account that is an
+  **Owner** of the Cloud project. A colleague's verification, or a second personal account,
+  will not count.
+- **Apex, not www.** Google checks the *authorized domain* (`fremwork.me`). A URL-prefix
+  property for `https://www.fremwork.me/` alone will not satisfy it.
 
 ## Step 2 — fix the consent screen fields
 
